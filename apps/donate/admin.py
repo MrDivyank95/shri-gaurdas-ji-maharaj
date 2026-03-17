@@ -5,11 +5,10 @@ from .models import Donation, DonationCause
 
 @admin.register(DonationCause)
 class DonationCauseAdmin(admin.ModelAdmin):
-    list_display = ["name", "slug", "goal_amount", "is_active", "order", "created_at"]
+    list_display = ["name", "goal_amount", "current_amount", "is_active"]
     list_filter = ["is_active"]
     search_fields = ["name", "description"]
-    prepopulated_fields = {"slug": ("name",)}
-    list_editable = ["is_active", "order"]
+    list_editable = ["is_active"]
 
 
 @admin.register(Donation)
