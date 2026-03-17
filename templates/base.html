@@ -12,7 +12,7 @@
     <meta property="og:description" content="{% block og_description %}Spreading Divine Knowledge & Devotion{% endblock %}">
     <meta property="og:type" content="website">
 
-    <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+    <link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -89,9 +89,10 @@
             <div class="flex items-center justify-between h-16 lg:h-20">
 
                 <!-- Logo / Site Name -->
-                <a href="{% url 'core:home' %}" class="flex items-center space-x-3 flex-shrink-0">
-                    <span class="text-white font-heading text-xl lg:text-2xl font-bold tracking-wide drop-shadow-md">
-                        ॐ Shri Gaurdas Ji Maharaj
+                <a href="{% url 'core:home' %}" class="flex items-center space-x-2 flex-shrink-0">
+                    <img src="{% static 'images/logo.png' %}" alt="Shri Gaur Kripa Dham" class="h-12 lg:h-16 w-auto drop-shadow-md">
+                    <span class="text-white font-heading text-lg lg:text-xl font-bold tracking-wide drop-shadow-md leading-tight">
+                        श्री गौर कृपा धाम
                     </span>
                 </a>
 
@@ -242,7 +243,10 @@
 
                 <!-- About Column -->
                 <div class="lg:col-span-1">
-                    <h3 class="font-heading text-xl text-saffron-400 font-bold mb-4">ॐ Shri Gaurdas Ji Maharaj</h3>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <img src="{% static 'images/logo.png' %}" alt="Shri Gaur Kripa Dham" class="h-12 w-auto">
+                        <h3 class="font-heading text-xl text-saffron-400 font-bold">श्री गौर कृपा धाम</h3>
+                    </div>
                     <p class="text-gray-400 text-sm leading-relaxed mb-6">
                         Dedicated to spreading divine knowledge, devotion, and the eternal teachings of Sanatan Dharma. Guiding seekers on the path of spiritual awakening through Satsang, Bhajan, and selfless service.
                     </p>
