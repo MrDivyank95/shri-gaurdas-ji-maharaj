@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ teaching.title }} — Teachings — Shri Gaurdas Ji Maharaj{% endblock %}
+
+{% block content %}
+<!-- Breadcrumbs -->
+<div class="breadcrumbs">
+    <div class="container">
+        <ul>
+            <li><a href="{% url 'core:home' %}">Home</a></li>
+            <li><a href="{% url 'teachings:list' %}">Teachings</a></li>
+            <li><span class="current">{{ teaching.title|truncatewords:6 }}</span></li>
+        </ul>
+    </div>
+</div>
+
+<section class="section-spacing" style="background: var(--cream);">
+    <div class="container" style="max-width: 900px;">
+
+        <!-- Teaching Header -->
+        <div class="text-center mb-8 fade-in">
+            <span style="display: inline-block; background: var(--saffron); color: var(--white); padding: 4px 16px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px;">
+                {{ teaching.category.name }}
+            </span>
+            <h1 style="font-size: 2.2rem; font-weight: 700; color: var(--text-dark); margin-bottom: 12px; line-height: 1.3;">
+                {{ teaching.title }}
+            </h1>
+            {% if teaching.date %}
+            <p style="color: var(--text-light); font-size: 0.95rem;">
+                <span>&#128197;</span> {{ teaching.date|date:"F j, Y" }}
+            </p>
+            {% endif %}
+        </div>
+
+        <!-- Video Embed -->
+        {% if teaching.youtube_url %}
+        <div class="fade-in" style="margin-bottom: 40px;">
+            <div class="video-container" style="border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.15);">
+                <iframe
+                    src="{{ teaching.youtube_url }}"
+                    title="{{ teaching.title }}"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+        {% elif teaching.thumbnail %}
+        <div class="fade-in" style="margin-bottom: 40px; border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.15);">
+            <img src="{{ teaching.thumbnail.url }}" alt="{{ teaching.title }}" style="width: 100%; height: auto;">
+        </div>
+        {% endif %}
+
+        <!-- Description -->
+        {% if teaching.description %}
+        <div class="card fade-in" style="padding: 32px; margin-bottom: 40px; border-left: 4px solid var(--saffron);">
+            <div style="color: var(--text-medium); font-size: 1rem; line-height: 1.9;">
+                {{ teaching.description|linebreaks }}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Share Buttons -->
+        <div class="fade-in" style="margin-bottom: 60px;">
+            <h4 style="font-size: 0.95rem; font-weight: 600; color: var(--text-dark); margin-bottom: 12px;">Share this Teaching</h4>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="https://wa.me/?text={{ teaching.title }}%20{{ request.build_absolute_uri }}"
+                   target="_blank" rel="noopener"
+                   class="btn btn-sm"
+                   style="background: #25D366; color: white; border-radius: 20px; font-size: 0.82rem;">
+                    &#128172; WhatsApp
+                </a>
+                <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}"
+                   target="_blank" rel="noopener"
+                   class="btn btn-sm"
+                   style="background: #1877F2; color: white; border-radius: 20px; font-size: 0.82rem;">
+                    &#128077; Facebook
+                </a>
+                <a href="https://twitter.com/intent/tweet?text={{ teaching.title }}&url={{ request.build_absolute_uri }}"
+                   target="_blank" rel="noopener"
+                   class="btn btn-sm"
+                   style="background: #1DA1F2; color: white; border-radius: 20px; font-size: 0.82rem;">
+                    &#128038; Twitter
+                </a>
+                <button onclick="navigator.clipboard.writeText('{{ request.build_absolute_uri }}')"
+                        class="btn btn-outline btn-sm"
+                        style="border-radius: 20px; font-size: 0.82rem;">
+                    &#128279; Copy Link
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Related Teachings -->
+    {% if related_teachings %}
+    <div class="container fade-in">
+        <div class="section-header">
+            <h2>Related Teachings</h2>
+            <p>Continue your spiritual journey with more teachings from {{ teaching.category.name }}</p>
+        </div>
+
+        <div style="overflow-x: auto; padding-bottom: 16px; -webkit-overflow-scrolling: touch;">
+            <div style="display: flex; gap: 24px; min-width: max-content;">
+                {% for related in related_teachings %}
+                <div class="card" style="width: 300px; flex-shrink: 0;">
+                    <div style="position: relative; overflow: hidden;">
+                        {% if related.thumbnail %}
+                        <img src="{{ related.thumbnail.url }}" alt="{{ related.title }}" class="card-img">
+                        {% else %}
+                        <div class="card-img flex-center" style="background: linear-gradient(135deg, var(--saffron), var(--gold));">
+                            <span style="font-size: 2.5rem; color: var(--white); opacity: 0.6;">&#x1F4BF;</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="card-body">
+                        <h3 style="font-size: 1rem;">
+                            <a href="{% url 'teachings:detail' related.slug %}" style="color: var(--text-dark);">
+                                {{ related.title|truncatewords:8 }}
+                            </a>
+                        </h3>
+                        {% if related.date %}
+                        <p style="font-size: 0.82rem; color: var(--text-light);">{{ related.date|date:"F j, Y" }}</p>
+                        {% endif %}
+                        <a href="{% url 'teachings:detail' related.slug %}" class="btn btn-primary btn-sm" style="margin-top: 12px;">
+                            &#9654; Watch
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

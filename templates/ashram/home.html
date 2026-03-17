@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ashram & Mission — Shri Gaurdas Ji Maharaj{% endblock %}
+
+{% block content %}
+<!-- Breadcrumbs -->
+<nav class="bg-orange-50 border-b border-orange-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+    <ol class="flex items-center space-x-2 text-sm">
+      <li><a href="{% url 'core:home' %}" class="text-amber-700 hover:text-amber-900 transition">Home</a></li>
+      <li><span class="text-amber-400">/</span></li>
+      <li class="text-amber-900 font-semibold">Ashram &amp; Mission</li>
+    </ol>
+  </div>
+</nav>
+
+<!-- Hero Banner -->
+<section class="relative h-[420px] md:h-[500px] overflow-hidden">
+  {% if ashram_info and ashram_info.image %}
+    <img src="{{ ashram_info.image.url }}" alt="{{ ashram_info.name }}" class="w-full h-full object-cover">
+  {% else %}
+    <div class="w-full h-full bg-gradient-to-br from-amber-600 via-orange-500 to-yellow-500"></div>
+  {% endif %}
+  <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+  <div class="absolute inset-0 flex items-end">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white drop-shadow-lg">
+        {% if ashram_info %}{{ ashram_info.name }}{% else %}Our Sacred Ashram{% endif %}
+      </h1>
+      <p class="mt-3 text-lg md:text-xl text-amber-100 max-w-2xl drop-shadow">
+        A place of devotion, learning, and spiritual awakening
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Ashram Info -->
+{% if ashram_info %}
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="inline-block text-amber-600 text-3xl mb-2">🙏</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-amber-900">About the Ashram</h2>
+        <div class="mt-3 w-24 h-1 bg-gradient-to-r from-amber-400 to-orange-500 mx-auto rounded-full"></div>
+      </div>
+
+      {% if ashram_info.description %}
+        <div class="prose prose-lg prose-amber max-w-none text-gray-700 leading-relaxed">
+          {{ ashram_info.description|linebreaks }}
+        </div>
+      {% endif %}
+
+      {% if ashram_info.history %}
+        <div class="mt-12 bg-gradient-to-br from-orange-50 to-amber-50 rounded-2xl p-8 md:p-10 border border-amber-100">
+          <h3 class="text-2xl font-bold text-amber-900 mb-4 flex items-center gap-2">
+            <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Our History
+          </h3>
+          <div class="prose prose-amber max-w-none text-gray-700">
+            {{ ashram_info.history|linebreaks }}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- Mission & Vision -->
+{% if ashram_info.mission or ashram_info.vision %}
+<section class="py-16 bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-amber-900">Our Purpose</h2>
+      <div class="mt-3 w-24 h-1 bg-gradient-to-r from-amber-400 to-orange-500 mx-auto rounded-full"></div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+      {% if ashram_info.mission %}
+      <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-8 border-t-4 border-amber-500">
+        <div class="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center mb-5">
+          <svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <h3 class="text-2xl font-bold text-amber-900 mb-3">Our Mission</h3>
+        <div class="text-gray-700 leading-relaxed">{{ ashram_info.mission|linebreaks }}</div>
+      </div>
+      {% endif %}
+      {% if ashram_info.vision %}
+      <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-8 border-t-4 border-orange-500">
+        <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center mb-5">
+          <svg class="w-7 h-7 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+        </div>
+        <h3 class="text-2xl font-bold text-amber-900 mb-3">Our Vision</h3>
+        <div class="text-gray-700 leading-relaxed">{{ ashram_info.vision|linebreaks }}</div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endif %}
+
+<!-- Guru Parampara -->
+{% if guru_parampara %}
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <span class="inline-block px-4 py-1 bg-amber-100 text-amber-700 rounded-full text-sm font-medium mb-3">Guru Parampara</span>
+      <h2 class="text-3xl md:text-4xl font-bold text-amber-900">Sacred Lineage</h2>
+      <p class="mt-3 text-gray-600 max-w-2xl mx-auto">The unbroken chain of divine masters who have illuminated the path of devotion through generations</p>
+      <div class="mt-4 w-24 h-1 bg-gradient-to-r from-amber-400 to-orange-500 mx-auto rounded-full"></div>
+    </div>
+
+    <div class="relative max-w-4xl mx-auto">
+      <!-- Connecting Line -->
+      <div class="absolute left-1/2 transform -translate-x-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-amber-300 via-orange-400 to-amber-300 hidden md:block"></div>
+
+      {% for guru in guru_parampara %}
+      <div class="relative mb-16 last:mb-0">
+        <!-- Timeline Dot -->
+        <div class="absolute left-1/2 transform -translate-x-1/2 w-5 h-5 bg-amber-500 rounded-full border-4 border-white shadow-lg z-10 hidden md:block"></div>
+
+        <div class="md:flex items-center {% if forloop.counter|divisibleby:2 %}md:flex-row-reverse{% endif %}">
+          <!-- Image -->
+          <div class="md:w-5/12 {% if forloop.counter|divisibleby:2 %}md:pl-12{% else %}md:pr-12 md:text-right{% endif %}">
+            <div class="w-40 h-40 mx-auto md:mx-0 {% if forloop.counter|divisibleby:2 %}{% else %}md:ml-auto{% endif %} rounded-full overflow-hidden shadow-xl border-4 border-amber-200">
+              {% if guru.image %}
+                <img src="{{ guru.image.url }}" alt="{{ guru.name }}" class="w-full h-full object-cover">
+              {% else %}
+                <div class="w-full h-full bg-gradient-to-br from-amber-300 via-orange-300 to-yellow-200 flex items-center justify-center">
+                  <span class="text-4xl text-white font-bold">{{ guru.name|first }}</span>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="md:w-5/12 mt-6 md:mt-0 {% if forloop.counter|divisibleby:2 %}md:pr-12 md:text-right{% else %}md:pl-12{% endif %}">
+            <div class="bg-gradient-to-br from-orange-50 to-amber-50 rounded-2xl p-6 shadow-md border border-amber-100 hover:shadow-lg transition-shadow duration-300">
+              <h3 class="text-xl font-bold text-amber-900">{{ guru.name }}</h3>
+              {% if guru.title %}
+                <p class="text-amber-600 font-medium mt-1">{{ guru.title }}</p>
+              {% endif %}
+              {% if guru.period %}
+                <p class="text-sm text-gray-500 mt-1">{{ guru.period }}</p>
+              {% endif %}
+              {% if guru.biography %}
+                <p class="text-gray-700 mt-3 leading-relaxed">{{ guru.biography|truncatewords:30 }}</p>
+              {% endif %}
+              <a href="{% url 'ashram:guru_detail' guru.slug %}" class="inline-flex items-center mt-4 text-amber-700 hover:text-amber-900 font-semibold transition group">
+                Read More
+                <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

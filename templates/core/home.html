@@ -1,0 +1,329 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Shri Gaurdas Ji Maharaj - Spreading Divine Knowledge & Devotion{% endblock %}
+{% block meta_description %}Official website of Shri Gaurdas Ji Maharaj. Experience spiritual teachings, live satsang, bhajans, meditation guidance, and join a community devoted to divine love and service.{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-saffron-800 via-saffron-700 to-gold-700"></div>
+    <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Cg fill=%22%23ffffff%22 fill-opacity=%220.05%22%3E%3Cpath d=%22M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-30"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
+        <div class="mb-6">
+            <span class="inline-block text-saffron-200 text-lg md:text-xl tracking-[0.3em] uppercase font-body font-light">ॐ नमो भगवते वासुदेवाय</span>
+        </div>
+        <h1 class="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white font-bold leading-tight mb-6 drop-shadow-lg">
+            Shri Gaurdas Ji Maharaj
+        </h1>
+        <div class="w-24 h-1 bg-gold-400 mx-auto mb-6 rounded-full"></div>
+        <p class="text-xl md:text-2xl text-saffron-100 font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+            Spreading Divine Knowledge & Devotion
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="{% url 'teachings:list' %}" class="group inline-flex items-center px-8 py-4 bg-white text-saffron-700 font-semibold rounded-full shadow-xl hover:shadow-2xl hover:bg-cream-100 transition-all duration-300 text-lg">
+                Explore Teachings
+                <svg class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <a href="{% url 'events:list' %}" class="group inline-flex items-center px-8 py-4 border-2 border-white/60 text-white font-semibold rounded-full hover:bg-white/15 transition-all duration-300 text-lg">
+                Upcoming Events
+                <svg class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </a>
+        </div>
+    </div>
+
+    <div class="absolute bottom-0 left-0 right-0">
+        <svg class="w-full text-cream-50" viewBox="0 0 1440 80" fill="currentColor" preserveAspectRatio="none"><path d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,70 1440,60 L1440,80 L0,80 Z"/></svg>
+    </div>
+</section>
+
+<!-- Featured Message Section -->
+{% if site_settings.featured_message %}
+<section class="py-16 bg-cream-50">
+    <div class="max-w-4xl mx-auto px-4">
+        <div class="relative bg-white rounded-2xl shadow-lg p-8 md:p-12 border border-saffron-100">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-saffron-400 via-gold-400 to-saffron-400 rounded-t-2xl"></div>
+            <div class="text-center">
+                <svg class="w-10 h-10 text-saffron-300 mx-auto mb-4" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H14.017zM0 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151C7.546 6.068 5.983 8.789 5.983 11h4v10H0z"/></svg>
+                <blockquote class="font-heading text-xl md:text-2xl text-gray-700 italic leading-relaxed">
+                    {{ site_settings.featured_message }}
+                </blockquote>
+                <div class="mt-6 flex items-center justify-center space-x-2">
+                    <div class="w-8 h-px bg-saffron-300"></div>
+                    <span class="text-saffron-500 font-heading font-semibold text-sm tracking-wider uppercase">Shri Gaurdas Ji Maharaj</span>
+                    <div class="w-8 h-px bg-saffron-300"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- About Preview Section -->
+<section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <!-- Image Placeholder -->
+            <div class="relative">
+                <div class="aspect-[4/5] rounded-2xl bg-gradient-to-br from-saffron-100 via-saffron-50 to-gold-100 flex items-center justify-center shadow-lg overflow-hidden">
+                    <div class="text-center p-8">
+                        <div class="w-32 h-32 mx-auto mb-4 rounded-full bg-saffron-200/50 flex items-center justify-center">
+                            <span class="text-5xl text-saffron-500">ॐ</span>
+                        </div>
+                        <p class="text-saffron-400 font-heading text-lg">Guruji's Photo</p>
+                    </div>
+                </div>
+                <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-gold-400/20 rounded-full blur-2xl"></div>
+                <div class="absolute -top-4 -left-4 w-32 h-32 bg-saffron-400/15 rounded-full blur-2xl"></div>
+            </div>
+
+            <!-- Text Content -->
+            <div>
+                <span class="text-saffron-500 font-semibold text-sm tracking-wider uppercase">About Guruji</span>
+                <h2 class="font-heading text-3xl md:text-4xl text-gray-900 font-bold mt-2 mb-6">
+                    A Life Devoted to Divine Service
+                </h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-saffron-400 to-gold-400 rounded-full mb-6"></div>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    Shri Gaurdas Ji Maharaj is a revered spiritual leader whose teachings illuminate the path of devotion, selfless service, and divine knowledge. With decades of spiritual practice and enlightenment, Guruji has touched the lives of countless seekers.
+                </p>
+                <p class="text-gray-600 leading-relaxed mb-8">
+                    Through regular Satsang, Bhajan sessions, and spiritual discourses, Guruji guides devotees on the timeless path of Sanatan Dharma, fostering love, compassion, and inner peace.
+                </p>
+                <a href="{% url 'core:about' %}" class="group inline-flex items-center px-6 py-3 bg-saffron-500 hover:bg-saffron-600 text-white font-semibold rounded-full transition-all duration-300 shadow-md hover:shadow-lg">
+                    Read More About Guruji
+                    <svg class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Upcoming Events Section -->
+<section class="py-16 lg:py-24 bg-cream-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <span class="text-saffron-500 font-semibold text-sm tracking-wider uppercase">Seva & Satsang</span>
+            <h2 class="font-heading text-3xl md:text-4xl text-gray-900 font-bold mt-2 mb-4">Upcoming Events</h2>
+            <div class="w-16 h-1 bg-gradient-to-r from-saffron-400 to-gold-400 rounded-full mx-auto"></div>
+        </div>
+
+        {% if upcoming_events %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for event in upcoming_events|slice:":3" %}
+            <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group">
+                <!-- Event Image Placeholder -->
+                <div class="h-48 bg-gradient-to-br from-saffron-100 to-gold-100 flex items-center justify-center relative">
+                    <div class="text-center">
+                        <div class="bg-white/80 backdrop-blur-sm rounded-xl px-4 py-3 shadow-sm">
+                            <span class="block text-3xl font-bold text-saffron-600 font-heading">{{ event.date|date:"d" }}</span>
+                            <span class="block text-sm text-saffron-500 uppercase tracking-wider">{{ event.date|date:"M Y" }}</span>
+                        </div>
+                    </div>
+                    {% if event.is_live %}
+                    <span class="absolute top-3 right-3 inline-flex items-center px-3 py-1 bg-red-500 text-white text-xs font-bold rounded-full">
+                        <span class="w-2 h-2 bg-white rounded-full mr-1.5 animate-pulse"></span>
+                        LIVE
+                    </span>
+                    {% endif %}
+                </div>
+                <div class="p-6">
+                    <h3 class="font-heading text-xl font-bold text-gray-900 mb-2 group-hover:text-saffron-600 transition-colors">{{ event.title }}</h3>
+                    {% if event.venue %}
+                    <p class="flex items-center text-gray-500 text-sm mb-4">
+                        <svg class="w-4 h-4 mr-1.5 text-saffron-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        {{ event.venue }}
+                    </p>
+                    {% endif %}
+                    <a href="{{ event.get_absolute_url }}" class="inline-flex items-center text-saffron-600 hover:text-saffron-700 font-semibold text-sm transition-colors">
+                        View Details
+                        <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-10">
+            <a href="{% url 'events:list' %}" class="inline-flex items-center px-6 py-3 border-2 border-saffron-500 text-saffron-600 hover:bg-saffron-500 hover:text-white font-semibold rounded-full transition-all duration-300">
+                View All Events
+                <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+        </div>
+        {% else %}
+        <div class="text-center py-12 bg-white rounded-2xl shadow-sm">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-saffron-50 flex items-center justify-center">
+                <svg class="w-10 h-10 text-saffron-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+            <p class="text-gray-500 text-lg">No upcoming events at this time.</p>
+            <p class="text-gray-400 text-sm mt-1">Please check back soon for new events and satsang schedules.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Live Satsang Banner -->
+{% if live_event %}
+<section class="relative overflow-hidden">
+    <div class="bg-gradient-to-r from-red-700 via-red-600 to-saffron-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <span class="flex h-12 w-12 items-center justify-center">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white/40"></span>
+                            <span class="relative flex items-center justify-center w-10 h-10 bg-white rounded-full">
+                                <span class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></span>
+                            </span>
+                        </span>
+                    </div>
+                    <div>
+                        <p class="text-white/80 text-sm font-semibold uppercase tracking-wider">Live Now</p>
+                        <h3 class="text-white text-xl md:text-2xl font-heading font-bold">{{ live_event.title }}</h3>
+                    </div>
+                </div>
+                <a href="{% url 'events:live_stream' %}" class="inline-flex items-center px-8 py-3 bg-white text-red-600 font-bold rounded-full hover:bg-cream-100 transition-all duration-300 shadow-lg hover:shadow-xl text-lg">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    Watch Live
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Latest Teachings Section -->
+<section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <span class="text-saffron-500 font-semibold text-sm tracking-wider uppercase">Divine Wisdom</span>
+            <h2 class="font-heading text-3xl md:text-4xl text-gray-900 font-bold mt-2 mb-4">Latest Teachings</h2>
+            <div class="w-16 h-1 bg-gradient-to-r from-saffron-400 to-gold-400 rounded-full mx-auto"></div>
+        </div>
+
+        {% if latest_teachings %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for teaching in latest_teachings|slice:":6" %}
+            <div class="group bg-white rounded-2xl border border-gray-100 hover:border-saffron-200 shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden">
+                <!-- Thumbnail Placeholder -->
+                <div class="relative h-48 bg-gradient-to-br from-saffron-50 to-gold-50 flex items-center justify-center overflow-hidden">
+                    {% if teaching.thumbnail %}
+                    <img src="{{ teaching.thumbnail.url }}" alt="{{ teaching.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    {% else %}
+                    <div class="text-center">
+                        <span class="text-4xl text-saffron-300">ॐ</span>
+                        <p class="text-saffron-300 text-xs mt-1">Teaching</p>
+                    </div>
+                    {% endif %}
+                    {% if teaching.category %}
+                    <span class="absolute top-3 left-3 px-3 py-1 bg-saffron-500/90 backdrop-blur-sm text-white text-xs font-semibold rounded-full">{{ teaching.category }}</span>
+                    {% endif %}
+                    <a href="{{ teaching.get_absolute_url }}" class="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/30 transition-all duration-300">
+                        <span class="w-14 h-14 bg-white/90 rounded-full flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 transform scale-75 group-hover:scale-100 transition-all duration-300">
+                            <svg class="w-6 h-6 text-saffron-600 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </span>
+                    </a>
+                </div>
+                <div class="p-5">
+                    <h3 class="font-heading text-lg font-bold text-gray-900 group-hover:text-saffron-600 transition-colors line-clamp-2 mb-2">
+                        <a href="{{ teaching.get_absolute_url }}">{{ teaching.title }}</a>
+                    </h3>
+                    {% if teaching.date %}
+                    <p class="text-gray-400 text-sm">{{ teaching.date|date:"M d, Y" }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-10">
+            <a href="{% url 'teachings:list' %}" class="inline-flex items-center px-6 py-3 border-2 border-saffron-500 text-saffron-600 hover:bg-saffron-500 hover:text-white font-semibold rounded-full transition-all duration-300">
+                View All Teachings
+                <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+        </div>
+        {% else %}
+        <p class="text-center text-gray-500">Teachings will be available soon. Stay tuned!</p>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Latest Blog Posts Section -->
+<section class="py-16 lg:py-24 bg-cream-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <span class="text-saffron-500 font-semibold text-sm tracking-wider uppercase">Spiritual Insights</span>
+            <h2 class="font-heading text-3xl md:text-4xl text-gray-900 font-bold mt-2 mb-4">Latest Blog Posts</h2>
+            <div class="w-16 h-1 bg-gradient-to-r from-saffron-400 to-gold-400 rounded-full mx-auto"></div>
+        </div>
+
+        {% if latest_posts %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for post in latest_posts|slice:":3" %}
+            <article class="group bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden">
+                <!-- Blog Image Placeholder -->
+                <div class="h-52 bg-gradient-to-br from-saffron-50 to-cream-200 flex items-center justify-center overflow-hidden">
+                    {% if post.image %}
+                    <img src="{{ post.image.url }}" alt="{{ post.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    {% else %}
+                    <div class="text-center">
+                        <svg class="w-12 h-12 text-saffron-200 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                        <p class="text-saffron-300 text-xs mt-2">Blog Post</p>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="p-6">
+                    {% if post.category %}
+                    <span class="inline-block px-3 py-1 bg-saffron-50 text-saffron-600 text-xs font-semibold rounded-full mb-3">{{ post.category }}</span>
+                    {% endif %}
+                    <h3 class="font-heading text-xl font-bold text-gray-900 group-hover:text-saffron-600 transition-colors mb-3 line-clamp-2">
+                        <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+                    </h3>
+                    {% if post.excerpt %}
+                    <p class="text-gray-500 text-sm leading-relaxed line-clamp-3 mb-4">{{ post.excerpt }}</p>
+                    {% endif %}
+                    <div class="flex items-center justify-between text-sm text-gray-400">
+                        <span>{{ post.published_date|date:"M d, Y" }}</span>
+                        <a href="{{ post.get_absolute_url }}" class="text-saffron-500 hover:text-saffron-600 font-medium transition-colors">Read More &rarr;</a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-10">
+            <a href="{% url 'blog:list' %}" class="inline-flex items-center px-6 py-3 border-2 border-saffron-500 text-saffron-600 hover:bg-saffron-500 hover:text-white font-semibold rounded-full transition-all duration-300">
+                View All Posts
+                <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+        </div>
+        {% else %}
+        <p class="text-center text-gray-500">Blog posts coming soon. Check back for spiritual insights and reflections.</p>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Donate CTA Section -->
+<section class="relative overflow-hidden">
+    <div class="bg-gradient-to-r from-saffron-600 via-saffron-500 to-gold-500">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=%2240%22 height=%2240%22 viewBox=%220 0 40 40%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22%23ffffff%22 fill-opacity=%220.08%22 fill-rule=%22evenodd%22%3E%3Cpath d=%22M20 20.5a.5.5 0 01-.5-.5.5.5 0 01.5-.5.5.5 0 01.5.5.5.5 0 01-.5.5z%22/%3E%3C/g%3E%3C/svg%3E')]"></div>
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 text-center">
+            <h2 class="font-heading text-3xl md:text-4xl text-white font-bold mb-4">
+                Support the Mission of Divine Service
+            </h2>
+            <p class="text-saffron-100 text-lg md:text-xl max-w-2xl mx-auto mb-8 leading-relaxed">
+                Your generous contributions help sustain ashram activities, community services, temple maintenance, and the spreading of spiritual knowledge to all seekers.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="{% url 'donate:home' %}" class="inline-flex items-center px-8 py-4 bg-white text-saffron-700 font-bold rounded-full shadow-xl hover:shadow-2xl hover:bg-cream-50 transition-all duration-300 text-lg">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                    Donate Now
+                </a>
+                <a href="{% url 'core:contact' %}" class="inline-flex items-center px-8 py-4 border-2 border-white/60 text-white font-semibold rounded-full hover:bg-white/15 transition-all duration-300 text-lg">
+                    Contact for Seva
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

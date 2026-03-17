@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Thank You — Donation Successful{% endblock %}
+
+{% block content %}
+<section class="min-h-[70vh] flex items-center justify-center bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50 py-20">
+  <div class="max-w-lg mx-auto px-4 sm:px-6">
+    <div class="bg-white rounded-3xl shadow-2xl p-10 md:p-14 text-center border border-amber-100">
+      <!-- Checkmark Icon -->
+      <div class="w-24 h-24 mx-auto mb-8 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center shadow-lg">
+        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+      </div>
+
+      <h1 class="text-3xl md:text-4xl font-bold text-amber-900 leading-tight">Thank You for Your Generous Donation!</h1>
+
+      <div class="mt-6 bg-amber-50 rounded-xl p-5 border border-amber-100">
+        <p class="text-amber-800 leading-relaxed italic">
+          May the divine blessings of our Guru Parampara be upon you and your family. Your selfless contribution will help spread the light of spiritual knowledge and serve humanity.
+        </p>
+      </div>
+
+      <p class="mt-6 text-gray-600">
+        Your donation has been recorded successfully. You will receive a confirmation at your email address.
+      </p>
+
+      <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="{% url 'core:home' %}" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-amber-600 text-white rounded-xl hover:bg-amber-700 transition-colors duration-300 shadow-md hover:shadow-lg font-semibold">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          Return Home
+        </a>
+        <a href="{% url 'donate:home' %}" class="inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-amber-300 text-amber-700 rounded-xl hover:bg-amber-50 transition-colors duration-300 font-semibold">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          Donate Again
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

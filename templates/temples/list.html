@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Temples & Devotional Places — Shri Gaurdas Ji Maharaj{% endblock %}
+
+{% block content %}
+<!-- Breadcrumbs -->
+<nav class="bg-orange-50 border-b border-orange-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+    <ol class="flex items-center space-x-2 text-sm">
+      <li><a href="{% url 'core:home' %}" class="text-amber-700 hover:text-amber-900 transition">Home</a></li>
+      <li><span class="text-amber-400">/</span></li>
+      <li class="text-amber-900 font-semibold">Temples &amp; Devotional Places</li>
+    </ol>
+  </div>
+</nav>
+
+<!-- Header -->
+<section class="bg-gradient-to-br from-amber-600 via-orange-500 to-yellow-500 py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h1 class="text-4xl md:text-5xl font-bold text-white drop-shadow-lg">Temples &amp; Devotional Places of Vrindavan</h1>
+    <p class="mt-4 text-lg text-amber-100 max-w-3xl mx-auto">
+      Vrindavan, the sacred land of Shri Krishna, is home to thousands of temples that resonate with centuries of devotion, love, and divine grace. Explore these timeless abodes of spirituality.
+    </p>
+  </div>
+</section>
+
+<!-- Temple Grid -->
+<section class="py-16 bg-gradient-to-b from-orange-50 to-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    {% if temples %}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for temple in temples %}
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-amber-50 group hover:-translate-y-1">
+          <!-- Image -->
+          <div class="relative h-56 overflow-hidden">
+            {% if temple.image %}
+              <img src="{{ temple.image.url }}" alt="{{ temple.name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            {% else %}
+              <div class="w-full h-full bg-gradient-to-br from-amber-300 via-orange-300 to-yellow-200 flex items-center justify-center">
+                <svg class="w-16 h-16 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- Content -->
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-amber-900 group-hover:text-amber-700 transition-colors">{{ temple.name }}</h3>
+            <p class="mt-2 flex items-center gap-1.5 text-sm text-gray-500">
+              <svg class="w-4 h-4 text-amber-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              {{ temple.location }}
+            </p>
+            {% if temple.description %}
+              <p class="mt-3 text-gray-600 text-sm leading-relaxed line-clamp-3">{{ temple.description|truncatewords:25 }}</p>
+            {% endif %}
+            <a href="{% url 'temples:detail' temple.slug %}" class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-xl text-sm font-semibold hover:from-amber-600 hover:to-orange-600 transition-all duration-300 shadow-md hover:shadow-lg">
+              Explore
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="text-center py-16">
+        <svg class="w-16 h-16 text-amber-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+        <p class="text-gray-500 text-lg">No temples listed yet. Check back soon!</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

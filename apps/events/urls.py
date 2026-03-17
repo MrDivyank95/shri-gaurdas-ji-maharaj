@@ -1,0 +1,12 @@
+from django.urls import path
+
+from . import views
+
+app_name = 'events'
+
+urlpatterns = [
+    path('', views.event_list, name='list'),
+    path('live/', views.live_stream, name='live_stream'),
+    path('<slug:slug>/', views.event_detail, name='detail'),
+    path('<slug:slug>/register/', views.event_register, name='register'),
+]

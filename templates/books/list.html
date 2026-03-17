@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Books & Publications — Shri Gaurdas Ji Maharaj{% endblock %}
+
+{% block content %}
+<!-- Breadcrumbs -->
+<nav class="bg-orange-50 border-b border-orange-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+    <ol class="flex items-center space-x-2 text-sm">
+      <li><a href="{% url 'core:home' %}" class="text-amber-700 hover:text-amber-900 transition">Home</a></li>
+      <li><span class="text-amber-400">/</span></li>
+      <li class="text-amber-900 font-semibold">Books &amp; Publications</li>
+    </ol>
+  </div>
+</nav>
+
+<!-- Header -->
+<section class="bg-gradient-to-br from-amber-700 via-orange-600 to-yellow-600 py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h1 class="text-4xl md:text-5xl font-bold text-white drop-shadow-lg">Books &amp; Publications</h1>
+    <p class="mt-3 text-lg text-amber-100 max-w-2xl mx-auto">Sacred texts and spiritual writings to guide your journey of devotion</p>
+  </div>
+</section>
+
+<!-- Books Grid -->
+<section class="py-16 bg-gradient-to-b from-orange-50 to-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    {% if books %}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        {% for book in books %}
+        <div class="group">
+          <!-- Book Card with book-like styling -->
+          <div class="relative bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+            <!-- Book Cover -->
+            <div class="relative h-72 overflow-hidden">
+              {% if book.cover_image %}
+                <img src="{{ book.cover_image.url }}" alt="{{ book.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              {% else %}
+                <div class="w-full h-full bg-gradient-to-br from-amber-600 via-orange-500 to-amber-700 flex flex-col items-center justify-center p-6 text-center">
+                  <svg class="w-12 h-12 text-white/30 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                  <p class="text-white font-bold text-lg leading-tight">{{ book.title }}</p>
+                  <p class="text-amber-200 text-sm mt-2">{{ book.author }}</p>
+                </div>
+              {% endif %}
+              <!-- Book spine shadow effect -->
+              <div class="absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/20 to-transparent"></div>
+            </div>
+
+            <!-- Book Info -->
+            <div class="p-5">
+              <h3 class="text-lg font-bold text-amber-900 group-hover:text-amber-700 transition-colors line-clamp-2">{{ book.title }}</h3>
+              <p class="mt-1 text-sm text-amber-600 font-medium">{{ book.author }}</p>
+              {% if book.publication_year %}
+                <p class="mt-1 text-xs text-gray-500">Published: {{ book.publication_year }}</p>
+              {% endif %}
+              {% if book.description %}
+                <p class="mt-2 text-gray-600 text-sm leading-relaxed line-clamp-2">{{ book.description|truncatewords:15 }}</p>
+              {% endif %}
+              <a href="{% url 'books:detail' book.slug %}" class="mt-4 inline-flex items-center gap-1.5 text-amber-700 hover:text-amber-900 text-sm font-semibold transition group/link">
+                View Details
+                <svg class="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="text-center py-16">
+        <svg class="w-16 h-16 text-amber-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <p class="text-gray-500 text-lg">No books available yet. Check back soon!</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

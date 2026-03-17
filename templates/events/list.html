@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Satsang & Events — Shri Gaurdas Ji Maharaj{% endblock %}
+
+{% block content %}
+<!-- Breadcrumbs -->
+<div class="breadcrumbs">
+    <div class="container">
+        <ul>
+            <li><a href="{% url 'core:home' %}">Home</a></li>
+            <li><span class="current">Events & Satsang</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- Page Header -->
+<section class="relative py-16 overflow-hidden" style="background: linear-gradient(135deg, var(--saffron-dark), var(--saffron), var(--saffron-light));">
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-4 left-10 text-6xl text-white">&#x1F549;</div>
+        <div class="absolute bottom-4 right-10 text-6xl text-white">&#x1F549;</div>
+    </div>
+    <div class="container text-center relative z-10">
+        <h1 class="text-4xl md:text-5xl font-bold text-white mb-4" style="text-shadow: 0 2px 8px rgba(0,0,0,0.3);">
+            Satsang & Events
+        </h1>
+        <p class="text-lg text-white opacity-90 max-w-2xl mx-auto">
+            Join us for sacred gatherings, kathas, and spiritual celebrations in the divine presence of Gurudev.
+        </p>
+    </div>
+</section>
+
+<!-- Live Banner -->
+{% for event in upcoming_events %}
+{% if event.is_live %}
+<div style="background: linear-gradient(135deg, #b71c1c, #e53935); padding: 16px 0; animation: livePulse 2s ease-in-out infinite;">
+    <div class="container flex-between" style="flex-wrap: wrap; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <span class="live-badge">Live Now</span>
+            <span style="color: var(--white); font-weight: 600;">{{ event.title }}</span>
+        </div>
+        <a href="{% url 'events:live_stream' %}" class="btn btn-sm" style="background: var(--white); color: #e53935; border-radius: 20px; font-weight: 700;">
+            &#9654; Watch Live
+        </a>
+    </div>
+</div>
+{% endif %}
+{% endfor %}
+
+<section class="section-spacing" style="background: var(--cream);">
+    <div class="container">
+
+        <!-- Upcoming Events -->
+        <div class="section-header">
+            <h2>&#x1F4C5; Upcoming Events</h2>
+            <p>Mark your calendar for these blessed occasions</p>
+        </div>
+
+        {% if upcoming_events %}
+        <div style="display: flex; flex-direction: column; gap: 20px; margin-bottom: 60px;">
+            {% for event in upcoming_events %}
+            <div class="event-card fade-in">
+                <div class="event-date-badge">
+                    <span class="day">{{ event.date|date:"d" }}</span>
+                    <span class="month">{{ event.date|date:"M" }}</span>
+                    <span class="year">{{ event.date|date:"Y" }}</span>
+                </div>
+                <div class="event-details">
+                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px;">
+                        <span style="display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+                            {% if event.event_type == 'satsang' %}
+                            background: #FFF3E0; color: #E65100;
+                            {% elif event.event_type == 'katha' %}
+                            background: #F3E5F5; color: #7B1FA2;
+                            {% elif event.event_type == 'ekadashi' %}
+                            background: #E8F5E9; color: #2E7D32;
+                            {% else %}
+                            background: #E3F2FD; color: #1565C0;
+                            {% endif %}
+                        ">
+                            {{ event.get_event_type_display }}
+                        </span>
+                        {% if event.is_live %}
+                        <span class="live-badge">Live</span>
+                        {% endif %}
+                        {% if event.registration_required %}
+                        <span style="display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.72rem; font-weight: 600; background: #FFF8E1; color: var(--gold-dark);">
+                            &#x1F4DD; Registration Required
+                        </span>
+                        {% endif %}
+                    </div>
+                    <h3>
+                        <a href="{% url 'events:detail' event.slug %}" style="color: var(--text-dark); transition: color 0.3s;">
+                            {{ event.title }}
+                        </a>
+                    </h3>
+                    <div class="event-meta">
+                        {% if event.time %}
+                        <span>&#128336; {{ event.time|time:"g:i A" }}</span>
+                        {% endif %}
+                        {% if event.venue %}
+                        <span>&#128205; {{ event.venue }}</span>
+                        {% endif %}
+                        {% if event.end_date %}
+                        <span>&#128197; Till {{ event.end_date|date:"M d, Y" }}</span>
+                        {% endif %}
+                    </div>
+                    {% if event.description %}
+                    <p style="color: var(--text-medium); font-size: 0.9rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 12px;">
+                        {{ event.description|truncatewords:20 }}
+                    </p>
+                    {% endif %}
+                    <a href="{% url 'events:detail' event.slug %}" class="btn btn-primary btn-sm">
+                        View Details
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center" style="padding: 60px 20px; margin-bottom: 60px;">
+            <div style="font-size: 3.5rem; margin-bottom: 16px; opacity: 0.4;">&#x1F4C5;</div>
+            <h3 style="font-size: 1.3rem; color: var(--text-dark); margin-bottom: 8px;">No Upcoming Events</h3>
+            <p style="color: var(--text-light); max-width: 400px; margin: 0 auto;">
+                There are no upcoming events at this time. Please check back soon for new satsangs and spiritual gatherings.
+            </p>
+        </div>
+        {% endif %}
+
+        <!-- Past Events -->
+        {% if past_events %}
+        <div class="section-header">
+            <h2>Past Events</h2>
+            <p>A glimpse into our previous spiritual gatherings</p>
+        </div>
+
+        <div class="grid-3">
+            {% for event in past_events %}
+            <div class="card fade-in" style="opacity: 0.85;">
+                <div style="position: relative;">
+                    {% if event.image %}
+                    <img src="{{ event.image.url }}" alt="{{ event.title }}" class="card-img">
+                    {% else %}
+                    <div class="card-img flex-center" style="background: linear-gradient(135deg, #8D6E63, #5D4037);">
+                        <span style="font-size: 2.5rem; color: var(--white); opacity: 0.5;">&#x1F549;</span>
+                    </div>
+                    {% endif %}
+                    <span style="position: absolute; top: 12px; left: 12px; padding: 3px 10px; border-radius: 12px; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; background: rgba(0,0,0,0.6); color: var(--white);">
+                        {{ event.get_event_type_display }}
+                    </span>
+                </div>
+                <div class="card-body">
+                    <h3 style="font-size: 1rem;">
+                        <a href="{% url 'events:detail' event.slug %}" style="color: var(--text-dark);">
+                            {{ event.title|truncatewords:8 }}
+                        </a>
+                    </h3>
+                    <p style="font-size: 0.82rem; color: var(--text-light); margin-top: 4px;">
+                        &#128197; {{ event.date|date:"F j, Y" }}
+                        {% if event.venue %} &middot; &#128205; {{ event.venue|truncatewords:4 }}{% endif %}
+                    </p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

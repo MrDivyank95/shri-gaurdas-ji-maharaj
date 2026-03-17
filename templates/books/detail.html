@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ book.title }} — Books{% endblock %}
+
+{% block content %}
+<!-- Breadcrumbs -->
+<nav class="bg-orange-50 border-b border-orange-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+    <ol class="flex items-center space-x-2 text-sm">
+      <li><a href="{% url 'core:home' %}" class="text-amber-700 hover:text-amber-900 transition">Home</a></li>
+      <li><span class="text-amber-400">/</span></li>
+      <li><a href="{% url 'books:list' %}" class="text-amber-700 hover:text-amber-900 transition">Books</a></li>
+      <li><span class="text-amber-400">/</span></li>
+      <li class="text-amber-900 font-semibold truncate max-w-[200px]">{{ book.title }}</li>
+    </ol>
+  </div>
+</nav>
+
+<section class="py-16 bg-gradient-to-b from-orange-50 to-white">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="md:flex md:gap-12">
+      <!-- Book Cover (Left) -->
+      <div class="flex-shrink-0 mb-10 md:mb-0">
+        <div class="relative w-64 md:w-80 mx-auto">
+          <!-- Book shadow -->
+          <div class="absolute -bottom-3 left-2 right-2 h-6 bg-black/10 rounded-b-xl blur-md"></div>
+          <div class="relative rounded-xl overflow-hidden shadow-2xl border border-amber-100">
+            {% if book.cover_image %}
+              <img src="{{ book.cover_image.url }}" alt="{{ book.title }}" class="w-full h-auto object-cover">
+            {% else %}
+              <div class="w-full aspect-[3/4] bg-gradient-to-br from-amber-600 via-orange-500 to-amber-700 flex flex-col items-center justify-center p-8 text-center">
+                <svg class="w-16 h-16 text-white/30 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                <p class="text-white font-bold text-xl leading-tight">{{ book.title }}</p>
+                <p class="text-amber-200 mt-3">{{ book.author }}</p>
+              </div>
+            {% endif %}
+            <!-- Spine effect -->
+            <div class="absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/15 to-transparent"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Book Details (Right) -->
+      <div class="flex-1">
+        <h1 class="text-3xl md:text-4xl font-bold text-amber-900 leading-tight">{{ book.title }}</h1>
+
+        <div class="mt-4 space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="text-sm font-semibold text-gray-500 w-20">Author</span>
+            <span class="text-amber-800 font-medium">{{ book.author }}</span>
+          </div>
+          {% if book.publication_year %}
+          <div class="flex items-center gap-3">
+            <span class="text-sm font-semibold text-gray-500 w-20">Year</span>
+            <span class="text-gray-700">{{ book.publication_year }}</span>
+          </div>
+          {% endif %}
+          {% if book.isbn %}
+          <div class="flex items-center gap-3">
+            <span class="text-sm font-semibold text-gray-500 w-20">ISBN</span>
+            <span class="text-gray-700 font-mono text-sm">{{ book.isbn }}</span>
+          </div>
+          {% endif %}
+        </div>
+
+        {% if book.description %}
+        <div class="mt-8 bg-white rounded-2xl shadow-md p-6 md:p-8 border border-amber-100">
+          <h2 class="text-xl font-bold text-amber-900 mb-3">About This Book</h2>
+          <div class="prose prose-amber max-w-none text-gray-700 leading-relaxed">
+            {{ book.description|linebreaks }}
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- Action Buttons -->
+        <div class="mt-8 flex flex-wrap gap-4">
+          {% if book.purchase_url %}
+          <a href="{{ book.purchase_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-xl font-semibold hover:from-amber-600 hover:to-orange-600 transition-all duration-300 shadow-lg hover:shadow-xl">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
+            Purchase Book
+          </a>
+          {% endif %}
+          {% if book.pdf_preview %}
+          <a href="{{ book.pdf_preview.url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 border-2 border-amber-300 text-amber-700 rounded-xl font-semibold hover:bg-amber-50 transition-colors duration-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            Preview PDF
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Back Link -->
+    <div class="mt-16 text-center">
+      <a href="{% url 'books:list' %}" class="inline-flex items-center gap-2 px-6 py-3 bg-amber-600 text-white rounded-xl hover:bg-amber-700 transition-colors duration-300 shadow-md hover:shadow-lg font-semibold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        All Books
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

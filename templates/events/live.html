@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Live Stream — Shri Gaurdas Ji Maharaj{% endblock %}
+
+{% block content %}
+<!-- Breadcrumbs -->
+<div class="breadcrumbs">
+    <div class="container">
+        <ul>
+            <li><a href="{% url 'core:home' %}">Home</a></li>
+            <li><a href="{% url 'events:list' %}">Events</a></li>
+            <li><span class="current">Live Stream</span></li>
+        </ul>
+    </div>
+</div>
+
+{% if live_event %}
+<!-- Live Stream Active -->
+<section style="background: linear-gradient(180deg, #1a1a1a, #2d1f1f); padding: 40px 0 60px;">
+    <div class="container" style="max-width: 1000px;">
+
+        <!-- Live Header -->
+        <div class="text-center fade-in" style="margin-bottom: 28px;">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 16px;">
+                <span class="live-badge" style="font-size: 0.85rem; padding: 6px 18px;">Live Now</span>
+            </div>
+            <h1 style="font-size: 2rem; font-weight: 700; color: var(--white); margin-bottom: 8px;">
+                {{ live_event.title }}
+            </h1>
+            <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem;">
+                &#128197; {{ live_event.date|date:"F j, Y" }}
+                {% if live_event.time %} &middot; &#128336; {{ live_event.time|time:"g:i A" }}{% endif %}
+                {% if live_event.venue %} &middot; &#128205; {{ live_event.venue }}{% endif %}
+            </p>
+        </div>
+
+        <!-- Video Embed -->
+        <div class="fade-in" style="margin-bottom: 32px;">
+            <div class="video-container" style="box-shadow: 0 12px 40px rgba(0,0,0,0.5); border: 2px solid rgba(229,57,53,0.4);">
+                <iframe
+                    src="{{ live_event.youtube_live_url }}"
+                    title="{{ live_event.title }} — Live Stream"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <!-- Event Description -->
+        {% if live_event.description %}
+        <div class="fade-in" style="background: rgba(255,255,255,0.06); border-radius: var(--radius-md); padding: 28px; margin-bottom: 28px; border: 1px solid rgba(255,255,255,0.08);">
+            <div style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.8;">
+                {{ live_event.description|linebreaks }}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Join in Prayer Message -->
+        <div class="text-center fade-in" style="padding: 32px 20px;">
+            <div style="font-size: 2.5rem; margin-bottom: 12px;">&#x1F64F;</div>
+            <p style="color: var(--gold); font-size: 1.15rem; font-weight: 600; margin-bottom: 8px;">
+                Join Us in Prayer
+            </p>
+            <p style="color: rgba(255,255,255,0.6); font-size: 0.92rem; max-width: 500px; margin: 0 auto;">
+                Connect with the divine from wherever you are. Let the sacred words of Gurudev guide your soul towards eternal peace.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+{% else %}
+<!-- No Live Stream -->
+<section class="section-spacing" style="background: var(--cream);">
+    <div class="container text-center" style="max-width: 600px;">
+        <div class="fade-in" style="padding: 60px 20px;">
+            <div style="width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, var(--saffron), var(--gold)); margin: 0 auto 24px; display: flex; align-items: center; justify-content: center; opacity: 0.5;">
+                <span style="font-size: 3rem; color: var(--white);">&#128250;</span>
+            </div>
+            <h2 style="font-size: 1.8rem; font-weight: 700; color: var(--text-dark); margin-bottom: 12px;">
+                No Live Stream Currently
+            </h2>
+            <p style="color: var(--text-medium); font-size: 1rem; margin-bottom: 32px; line-height: 1.8;">
+                There is no live stream at this moment. Please check our upcoming events for scheduled satsangs and kathas.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 12px; align-items: center;">
+                <a href="{% url 'events:list' %}" class="btn btn-primary btn-lg">
+                    &#x1F4C5; Check Upcoming Events
+                </a>
+                <a href="https://www.youtube.com" target="_blank" rel="noopener" class="btn btn-outline">
+                    &#9654; Visit Our YouTube Channel
+                </a>
+            </div>
+        </div>
+
+        <!-- Decorative Divider -->
+        <div style="margin: 40px auto; width: 80px; height: 3px; background: linear-gradient(90deg, var(--saffron), var(--gold)); border-radius: 2px;"></div>
+
+        <div style="padding: 20px;">
+            <p style="color: var(--text-light); font-size: 0.9rem; font-style: italic;">
+                "Where there is devotion, there is divine grace."
+            </p>
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Meditation Guides — Shri Gaurdas Ji Maharaj{% endblock %}
+
+{% block content %}
+<!-- Breadcrumbs -->
+<nav class="bg-orange-50 border-b border-orange-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+    <ol class="flex items-center space-x-2 text-sm">
+      <li><a href="{% url 'core:home' %}" class="text-amber-700 hover:text-amber-900 transition">Home</a></li>
+      <li><span class="text-amber-400">/</span></li>
+      <li class="text-amber-900 font-semibold">Meditation Guides</li>
+    </ol>
+  </div>
+</nav>
+
+<!-- Header -->
+<section class="relative bg-gradient-to-br from-amber-700 via-orange-600 to-yellow-500 py-20 overflow-hidden">
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute top-10 left-10 w-32 h-32 border-2 border-white rounded-full"></div>
+    <div class="absolute bottom-10 right-10 w-48 h-48 border-2 border-white rounded-full"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 border border-white rounded-full"></div>
+  </div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h1 class="text-4xl md:text-5xl font-bold text-white drop-shadow-lg">Meditation &amp; Spiritual Practices</h1>
+    <p class="mt-4 text-lg text-amber-100 max-w-2xl mx-auto">
+      Discover inner peace through ancient meditation techniques and sacred spiritual practices passed down through our lineage
+    </p>
+  </div>
+</section>
+
+<section class="py-12 bg-gradient-to-b from-orange-50 to-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Difficulty Filter -->
+    <div class="flex flex-wrap justify-center gap-2 mb-10" id="difficulty-filters">
+      <button onclick="filterGuides('all')" class="diff-btn active-filter px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-amber-600 text-white shadow-md">
+        All
+      </button>
+      <button onclick="filterGuides('beginner')" class="diff-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-white text-green-700 border border-green-200 hover:bg-green-50">
+        Beginner
+      </button>
+      <button onclick="filterGuides('intermediate')" class="diff-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-white text-yellow-700 border border-yellow-200 hover:bg-yellow-50">
+        Intermediate
+      </button>
+      <button onclick="filterGuides('advanced')" class="diff-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-white text-orange-700 border border-orange-200 hover:bg-orange-50">
+        Advanced
+      </button>
+    </div>
+
+    <!-- Guides Grid -->
+    {% if guides %}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="guides-grid">
+        {% for guide in guides %}
+        <div class="guide-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-amber-50 group hover:-translate-y-1" data-difficulty="{{ guide.difficulty }}">
+          <!-- Image -->
+          <div class="relative h-52 overflow-hidden">
+            {% if guide.image %}
+              <img src="{{ guide.image.url }}" alt="{{ guide.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            {% else %}
+              <div class="w-full h-full bg-gradient-to-br from-amber-400 via-orange-300 to-yellow-200 flex items-center justify-center">
+                <svg class="w-16 h-16 text-white/40" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              </div>
+            {% endif %}
+
+            <!-- Badges Overlay -->
+            <div class="absolute top-3 left-3 flex gap-2">
+              {% if guide.duration %}
+              <span class="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-amber-800 text-xs font-semibold rounded-full shadow">
+                {{ guide.duration }}
+              </span>
+              {% endif %}
+            </div>
+            <div class="absolute top-3 right-3">
+              <span class="px-2.5 py-1 text-xs font-bold rounded-full shadow backdrop-blur-sm
+                {% if guide.difficulty == 'beginner' %}bg-green-500/90 text-white
+                {% elif guide.difficulty == 'intermediate' %}bg-yellow-500/90 text-white
+                {% else %}bg-orange-600/90 text-white{% endif %}">
+                {{ guide.get_difficulty_display }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-amber-900 group-hover:text-amber-700 transition-colors line-clamp-2">{{ guide.title }}</h3>
+            {% if guide.description %}
+              <p class="mt-2 text-gray-600 text-sm leading-relaxed line-clamp-3">{{ guide.description|truncatewords:20 }}</p>
+            {% endif %}
+            <a href="{% url 'meditation:detail' guide.slug %}" class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-xl text-sm font-semibold hover:from-amber-600 hover:to-orange-600 transition-all duration-300 shadow-md hover:shadow-lg">
+              Begin Practice
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="text-center py-16">
+        <svg class="w-16 h-16 text-amber-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+        <p class="text-gray-500 text-lg">No meditation guides available yet. Check back soon!</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+function filterGuides(difficulty) {
+  const cards = document.querySelectorAll('.guide-card');
+  cards.forEach(function(card) {
+    if (difficulty === 'all' || card.dataset.difficulty === difficulty) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  document.querySelectorAll('.diff-btn').forEach(function(btn) {
+    btn.classList.remove('bg-amber-600', 'text-white', 'shadow-md', 'active-filter');
+    btn.classList.add('bg-white', 'border');
+  });
+  event.target.classList.add('bg-amber-600', 'text-white', 'shadow-md', 'active-filter');
+  event.target.classList.remove('bg-white', 'border');
+}
+</script>
+{% endblock %}

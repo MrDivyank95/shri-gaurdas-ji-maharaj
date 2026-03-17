@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Bhakti Bhajan — Shri Gaurdas Ji Maharaj{% endblock %}
+
+{% block content %}
+<!-- Breadcrumbs -->
+<div class="breadcrumbs">
+    <div class="container">
+        <ul>
+            <li><a href="{% url 'core:home' %}">Home</a></li>
+            <li><span class="current">Bhajans</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- Page Header -->
+<section class="relative py-16 overflow-hidden" style="background: linear-gradient(135deg, var(--saffron-dark), var(--saffron), var(--saffron-light));">
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-4 left-10 text-6xl text-white">&#127925;</div>
+        <div class="absolute top-8 right-20 text-4xl text-white">&#127926;</div>
+        <div class="absolute bottom-4 right-10 text-5xl text-white">&#127925;</div>
+        <div class="absolute bottom-8 left-20 text-3xl text-white">&#127926;</div>
+    </div>
+    <div class="container text-center relative z-10">
+        <h1 class="text-4xl md:text-5xl font-bold text-white mb-4" style="text-shadow: 0 2px 8px rgba(0,0,0,0.3);">
+            Bhakti Bhajan <span style="font-size: 0.8em;">&#127925;</span>
+        </h1>
+        <p class="text-lg text-white opacity-90 max-w-2xl mx-auto">
+            Surrender to the divine melody. Experience the devotional bhajans that uplift the soul and connect you to the eternal.
+        </p>
+    </div>
+</section>
+
+<!-- Category Filters & Content -->
+<section class="section-spacing" style="background: var(--cream);">
+    <div class="container">
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap justify-center gap-3 mb-12">
+            <a href="{% url 'bhajan:list' %}"
+               class="btn {% if not active_category %}btn-primary{% else %}btn-outline{% endif %} btn-sm"
+               style="border-radius: 20px;">
+                &#127925; All Bhajans
+            </a>
+            {% for cat in categories %}
+            <a href="{% url 'bhajan:list' %}?category={{ cat.slug }}"
+               class="btn {% if active_category.slug == cat.slug %}btn-primary{% else %}btn-outline{% endif %} btn-sm"
+               style="border-radius: 20px;">
+                {{ cat.name }}
+            </a>
+            {% endfor %}
+        </div>
+
+        {% if active_category %}
+        <div class="text-center mb-8">
+            <p style="color: var(--text-medium);">
+                Showing bhajans in <strong style="color: var(--saffron);">{{ active_category.name }}</strong>
+            </p>
+        </div>
+        {% endif %}
+
+        {% if bhajans %}
+        <!-- Bhajans Grid -->
+        <div class="grid-3">
+            {% for bhajan in bhajans %}
+            <div class="card fade-in" style="border-top: 3px solid var(--gold);">
+                <div class="card-body" style="text-align: center; padding: 32px 24px;">
+                    <!-- Music Icon -->
+                    <div style="width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--saffron), var(--saffron-light)); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(255, 111, 0, 0.3);">
+                        <span style="font-size: 1.6rem; color: var(--white);">&#127925;</span>
+                    </div>
+
+                    <!-- Title -->
+                    <h3 style="font-size: 1.15rem; margin-bottom: 10px;">
+                        <a href="{% url 'bhajan:detail' bhajan.slug %}" style="color: var(--text-dark); transition: color 0.3s;">
+                            {{ bhajan.title }}
+                        </a>
+                    </h3>
+
+                    <!-- Category Badge -->
+                    <span style="display: inline-block; padding: 3px 12px; border-radius: 12px; font-size: 0.72rem; font-weight: 600; background: var(--off-white); color: var(--saffron); border: 1px solid var(--border-light); margin-bottom: 10px;">
+                        {{ bhajan.category.name }}
+                    </span>
+
+                    <!-- Composer -->
+                    {% if bhajan.composer %}
+                    <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 16px;">
+                        &#9998; {{ bhajan.composer }}
+                    </p>
+                    {% endif %}
+
+                    <!-- Indicators -->
+                    <div style="display: flex; justify-content: center; gap: 8px; margin-bottom: 16px;">
+                        {% if bhajan.youtube_url %}
+                        <span style="font-size: 0.72rem; padding: 2px 8px; border-radius: 8px; background: #FFEBEE; color: #c62828;">&#9654; Video</span>
+                        {% endif %}
+                        {% if bhajan.audio_file %}
+                        <span style="font-size: 0.72rem; padding: 2px 8px; border-radius: 8px; background: #E8F5E9; color: #2E7D32;">&#127911; Audio</span>
+                        {% endif %}
+                        {% if bhajan.lyrics %}
+                        <span style="font-size: 0.72rem; padding: 2px 8px; border-radius: 8px; background: #FFF3E0; color: #E65100;">&#x1F4DC; Lyrics</span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Listen Button -->
+                    <a href="{% url 'bhajan:detail' bhajan.slug %}" class="btn btn-primary btn-sm" style="border-radius: 20px;">
+                        &#127911; Listen
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Empty State -->
+        <div class="text-center" style="padding: 80px 20px;">
+            <div style="font-size: 4rem; margin-bottom: 16px; opacity: 0.4;">&#127925;</div>
+            <h3 style="font-size: 1.4rem; color: var(--text-dark); margin-bottom: 8px;">No Bhajans Found</h3>
+            <p style="color: var(--text-light); max-width: 400px; margin: 0 auto;">
+                {% if active_category %}
+                No bhajans are available in this category yet. Please explore other categories.
+                {% else %}
+                No bhajans are available at this time. Please check back soon for devotional music.
+                {% endif %}
+            </p>
+            {% if active_category %}
+            <a href="{% url 'bhajan:list' %}" class="btn btn-outline" style="margin-top: 20px;">View All Bhajans</a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

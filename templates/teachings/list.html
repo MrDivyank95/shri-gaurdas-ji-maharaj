@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Teachings & Kathas — Shri Gaurdas Ji Maharaj{% endblock %}
+
+{% block content %}
+<!-- Breadcrumbs -->
+<div class="breadcrumbs">
+    <div class="container">
+        <ul>
+            <li><a href="{% url 'core:home' %}">Home</a></li>
+            <li><span class="current">Teachings</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- Page Header -->
+<section class="relative py-16 overflow-hidden" style="background: linear-gradient(135deg, var(--saffron-dark), var(--saffron), var(--saffron-light));">
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-4 left-10 text-6xl text-white">&#x1F549;</div>
+        <div class="absolute bottom-4 right-10 text-6xl text-white">&#x1F549;</div>
+    </div>
+    <div class="container text-center relative z-10">
+        <h1 class="text-4xl md:text-5xl font-bold text-white mb-4" style="text-shadow: 0 2px 8px rgba(0,0,0,0.3);">
+            Teachings & Kathas
+        </h1>
+        <p class="text-lg text-white opacity-90 max-w-2xl mx-auto">
+            Immerse yourself in the divine wisdom of Shri Gaurdas Ji Maharaj through sacred kathas and spiritual teachings.
+        </p>
+    </div>
+</section>
+
+<!-- Category Filters & Content -->
+<section class="section-spacing" style="background: var(--cream);">
+    <div class="container">
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap justify-center gap-3 mb-12">
+            <a href="{% url 'teachings:list' %}"
+               class="btn {% if not active_category %}btn-primary{% else %}btn-outline{% endif %} btn-sm"
+               style="border-radius: 20px;">
+                All Teachings
+            </a>
+            {% for cat in categories %}
+            <a href="{% url 'teachings:list' %}?category={{ cat.slug }}"
+               class="btn {% if active_category.slug == cat.slug %}btn-primary{% else %}btn-outline{% endif %} btn-sm"
+               style="border-radius: 20px;">
+                {{ cat.name }}
+            </a>
+            {% endfor %}
+        </div>
+
+        {% if active_category %}
+        <div class="text-center mb-8">
+            <p style="color: var(--text-medium);">
+                Showing teachings in <strong style="color: var(--saffron);">{{ active_category.name }}</strong>
+            </p>
+        </div>
+        {% endif %}
+
+        {% if teachings %}
+        <!-- Teachings Grid -->
+        <div class="grid-3">
+            {% for teaching in teachings %}
+            <div class="card fade-in">
+                <div class="card-img-wrap" style="position: relative; overflow: hidden;">
+                    {% if teaching.thumbnail %}
+                    <img src="{{ teaching.thumbnail.url }}" alt="{{ teaching.title }}" class="card-img">
+                    {% else %}
+                    <div class="card-img flex-center" style="background: linear-gradient(135deg, var(--saffron), var(--gold)); position: relative;">
+                        <span style="font-size: 3rem; color: var(--white); opacity: 0.6;">&#x1F4BF;</span>
+                    </div>
+                    {% endif %}
+                    <span class="category-badge" style="position: absolute; top: 12px; left: 12px; background: var(--saffron); color: var(--white); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+                        {{ teaching.category.name }}
+                    </span>
+                </div>
+                <div class="card-body">
+                    <h3>
+                        <a href="{% url 'teachings:detail' teaching.slug %}" style="color: var(--text-dark); transition: color 0.3s;">
+                            {{ teaching.title }}
+                        </a>
+                    </h3>
+                    {% if teaching.date %}
+                    <p class="teaching-meta" style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 10px;">
+                        <span>&#128197;</span> {{ teaching.date|date:"F j, Y" }}
+                    </p>
+                    {% endif %}
+                    {% if teaching.description %}
+                    <p class="excerpt" style="color: var(--text-medium); font-size: 0.9rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 16px;">
+                        {{ teaching.description|truncatewords:25 }}
+                    </p>
+                    {% endif %}
+                    <a href="{% url 'teachings:detail' teaching.slug %}" class="btn btn-primary btn-sm">
+                        &#9654; Watch
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Empty State -->
+        <div class="text-center" style="padding: 80px 20px;">
+            <div style="font-size: 4rem; margin-bottom: 16px; opacity: 0.4;">&#x1F4D6;</div>
+            <h3 style="font-size: 1.4rem; color: var(--text-dark); margin-bottom: 8px;">No Teachings Found</h3>
+            <p style="color: var(--text-light); max-width: 400px; margin: 0 auto;">
+                {% if active_category %}
+                No teachings are available in this category yet. Please check back soon or explore other categories.
+                {% else %}
+                No teachings are available at this time. Please check back soon for divine wisdom and kathas.
+                {% endif %}
+            </p>
+            {% if active_category %}
+            <a href="{% url 'teachings:list' %}" class="btn btn-outline" style="margin-top: 20px;">View All Teachings</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

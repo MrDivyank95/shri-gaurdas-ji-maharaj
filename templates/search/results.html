@@ -1,0 +1,275 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Search Results{% if query %} for "{{ query }}"{% endif %} - Shri Gaurdas Ji Maharaj{% endblock %}
+{% block meta_description %}Search results on Shri Gaurdas Ji Maharaj website. Find teachings, events, blog posts, temples, bhajans, books, and meditation guides.{% endblock %}
+
+{% block content %}
+
+<!-- Search Header -->
+<section class="bg-gradient-to-br from-saffron-600 via-saffron-500 to-gold-500 py-12 lg:py-16">
+    <div class="max-w-3xl mx-auto px-4">
+        <h1 class="font-heading text-3xl md:text-4xl text-white font-bold text-center mb-8">Search</h1>
+
+        <!-- Search Bar -->
+        <form method="get" action="{% url 'core:search' %}" class="relative">
+            <div class="flex items-center bg-white rounded-2xl shadow-xl overflow-hidden">
+                <div class="pl-5">
+                    <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+                <input type="text" name="q" value="{{ query }}"
+                    class="flex-1 px-4 py-4 text-lg text-gray-800 placeholder-gray-400 focus:outline-none border-none"
+                    placeholder="Search teachings, events, bhajans, books..."
+                    aria-label="Search the website">
+                <button type="submit"
+                    class="px-6 py-4 bg-saffron-500 hover:bg-saffron-600 text-white font-semibold transition-colors text-base">
+                    Search
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- Results Area -->
+<section class="py-12 lg:py-16 bg-cream-50 min-h-[50vh]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        {% if query %}
+        <!-- Results Count -->
+        <div class="mb-8">
+            <p class="text-gray-600 text-lg">
+                {% if total_results %}
+                Found <span class="font-bold text-saffron-600">{{ total_results }}</span> result{{ total_results|pluralize }} for
+                {% else %}
+                No results found for
+                {% endif %}
+                "<span class="font-semibold text-gray-800">{{ query }}</span>"
+            </p>
+        </div>
+
+        {% if total_results %}
+
+        <!-- Teachings Results -->
+        {% if teachings %}
+        <div class="mb-10">
+            <div class="flex items-center space-x-3 mb-5">
+                <div class="w-10 h-10 bg-saffron-100 rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 text-saffron-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                </div>
+                <h2 class="font-heading text-xl font-bold text-gray-900">Teachings</h2>
+                <span class="text-sm text-gray-400">({{ teachings|length }})</span>
+            </div>
+            <div class="space-y-3">
+                {% for item in teachings %}
+                <a href="{{ item.get_absolute_url }}" class="block bg-white rounded-xl p-5 shadow-sm hover:shadow-md border border-gray-100 hover:border-saffron-200 transition-all duration-200 group">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-heading text-lg font-semibold text-gray-900 group-hover:text-saffron-600 transition-colors truncate">{{ item.title }}</h3>
+                            {% if item.category %}<span class="inline-block mt-1 px-2 py-0.5 bg-saffron-50 text-saffron-600 text-xs rounded-full">{{ item.category }}</span>{% endif %}
+                            {% if item.excerpt %}<p class="text-gray-500 text-sm mt-2 line-clamp-2">{{ item.excerpt }}</p>{% endif %}
+                        </div>
+                        <svg class="w-5 h-5 text-gray-300 group-hover:text-saffron-400 ml-4 mt-1 flex-shrink-0 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Events Results -->
+        {% if events %}
+        <div class="mb-10">
+            <div class="flex items-center space-x-3 mb-5">
+                <div class="w-10 h-10 bg-gold-100 rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                </div>
+                <h2 class="font-heading text-xl font-bold text-gray-900">Events</h2>
+                <span class="text-sm text-gray-400">({{ events|length }})</span>
+            </div>
+            <div class="space-y-3">
+                {% for item in events %}
+                <a href="{{ item.get_absolute_url }}" class="block bg-white rounded-xl p-5 shadow-sm hover:shadow-md border border-gray-100 hover:border-gold-200 transition-all duration-200 group">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-heading text-lg font-semibold text-gray-900 group-hover:text-gold-600 transition-colors truncate">{{ item.title }}</h3>
+                            <div class="flex items-center space-x-3 mt-1 text-sm text-gray-400">
+                                {% if item.date %}<span>{{ item.date|date:"M d, Y" }}</span>{% endif %}
+                                {% if item.venue %}<span>&middot; {{ item.venue }}</span>{% endif %}
+                            </div>
+                        </div>
+                        <svg class="w-5 h-5 text-gray-300 group-hover:text-gold-400 ml-4 mt-1 flex-shrink-0 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Blog Posts Results -->
+        {% if blog_posts %}
+        <div class="mb-10">
+            <div class="flex items-center space-x-3 mb-5">
+                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                </div>
+                <h2 class="font-heading text-xl font-bold text-gray-900">Blog Posts</h2>
+                <span class="text-sm text-gray-400">({{ blog_posts|length }})</span>
+            </div>
+            <div class="space-y-3">
+                {% for item in blog_posts %}
+                <a href="{{ item.get_absolute_url }}" class="block bg-white rounded-xl p-5 shadow-sm hover:shadow-md border border-gray-100 hover:border-blue-200 transition-all duration-200 group">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-heading text-lg font-semibold text-gray-900 group-hover:text-blue-600 transition-colors truncate">{{ item.title }}</h3>
+                            {% if item.category %}<span class="inline-block mt-1 px-2 py-0.5 bg-blue-50 text-blue-600 text-xs rounded-full">{{ item.category }}</span>{% endif %}
+                            {% if item.excerpt %}<p class="text-gray-500 text-sm mt-2 line-clamp-2">{{ item.excerpt }}</p>{% endif %}
+                        </div>
+                        <svg class="w-5 h-5 text-gray-300 group-hover:text-blue-400 ml-4 mt-1 flex-shrink-0 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Temples Results -->
+        {% if temples %}
+        <div class="mb-10">
+            <div class="flex items-center space-x-3 mb-5">
+                <div class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                </div>
+                <h2 class="font-heading text-xl font-bold text-gray-900">Temples</h2>
+                <span class="text-sm text-gray-400">({{ temples|length }})</span>
+            </div>
+            <div class="space-y-3">
+                {% for item in temples %}
+                <a href="{{ item.get_absolute_url }}" class="block bg-white rounded-xl p-5 shadow-sm hover:shadow-md border border-gray-100 hover:border-amber-200 transition-all duration-200 group">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-heading text-lg font-semibold text-gray-900 group-hover:text-amber-600 transition-colors truncate">{{ item.name }}</h3>
+                            {% if item.location %}<p class="text-gray-400 text-sm mt-1">{{ item.location }}</p>{% endif %}
+                        </div>
+                        <svg class="w-5 h-5 text-gray-300 group-hover:text-amber-400 ml-4 mt-1 flex-shrink-0 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Bhajans Results -->
+        {% if bhajans %}
+        <div class="mb-10">
+            <div class="flex items-center space-x-3 mb-5">
+                <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+                </div>
+                <h2 class="font-heading text-xl font-bold text-gray-900">Bhajans</h2>
+                <span class="text-sm text-gray-400">({{ bhajans|length }})</span>
+            </div>
+            <div class="space-y-3">
+                {% for item in bhajans %}
+                <a href="{{ item.get_absolute_url }}" class="block bg-white rounded-xl p-5 shadow-sm hover:shadow-md border border-gray-100 hover:border-purple-200 transition-all duration-200 group">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-heading text-lg font-semibold text-gray-900 group-hover:text-purple-600 transition-colors truncate">{{ item.title }}</h3>
+                            {% if item.artist %}<p class="text-gray-400 text-sm mt-1">{{ item.artist }}</p>{% endif %}
+                        </div>
+                        <svg class="w-5 h-5 text-gray-300 group-hover:text-purple-400 ml-4 mt-1 flex-shrink-0 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Books Results -->
+        {% if books %}
+        <div class="mb-10">
+            <div class="flex items-center space-x-3 mb-5">
+                <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                </div>
+                <h2 class="font-heading text-xl font-bold text-gray-900">Books</h2>
+                <span class="text-sm text-gray-400">({{ books|length }})</span>
+            </div>
+            <div class="space-y-3">
+                {% for item in books %}
+                <a href="{{ item.get_absolute_url }}" class="block bg-white rounded-xl p-5 shadow-sm hover:shadow-md border border-gray-100 hover:border-green-200 transition-all duration-200 group">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-heading text-lg font-semibold text-gray-900 group-hover:text-green-600 transition-colors truncate">{{ item.title }}</h3>
+                            {% if item.author %}<p class="text-gray-400 text-sm mt-1">by {{ item.author }}</p>{% endif %}
+                        </div>
+                        <svg class="w-5 h-5 text-gray-300 group-hover:text-green-400 ml-4 mt-1 flex-shrink-0 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Meditation Guides Results -->
+        {% if meditation_guides %}
+        <div class="mb-10">
+            <div class="flex items-center space-x-3 mb-5">
+                <div class="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                </div>
+                <h2 class="font-heading text-xl font-bold text-gray-900">Meditation Guides</h2>
+                <span class="text-sm text-gray-400">({{ meditation_guides|length }})</span>
+            </div>
+            <div class="space-y-3">
+                {% for item in meditation_guides %}
+                <a href="{{ item.get_absolute_url }}" class="block bg-white rounded-xl p-5 shadow-sm hover:shadow-md border border-gray-100 hover:border-teal-200 transition-all duration-200 group">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-heading text-lg font-semibold text-gray-900 group-hover:text-teal-600 transition-colors truncate">{{ item.title }}</h3>
+                            {% if item.duration %}<p class="text-gray-400 text-sm mt-1">Duration: {{ item.duration }}</p>{% endif %}
+                        </div>
+                        <svg class="w-5 h-5 text-gray-300 group-hover:text-teal-400 ml-4 mt-1 flex-shrink-0 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% else %}
+        <!-- No Results -->
+        <div class="text-center py-16">
+            <div class="w-24 h-24 mx-auto mb-6 bg-saffron-50 rounded-full flex items-center justify-center">
+                <svg class="w-12 h-12 text-saffron-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <h3 class="font-heading text-2xl text-gray-700 font-bold mb-3">No Results Found</h3>
+            <p class="text-gray-500 max-w-md mx-auto mb-8">
+                We couldn't find anything matching your search. Try using different keywords or browse our content below.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <a href="{% url 'teachings:list' %}" class="px-5 py-2.5 bg-saffron-50 text-saffron-600 hover:bg-saffron-100 rounded-full text-sm font-medium transition-colors">Teachings</a>
+                <a href="{% url 'events:list' %}" class="px-5 py-2.5 bg-gold-50 text-gold-600 hover:bg-gold-100 rounded-full text-sm font-medium transition-colors">Events</a>
+                <a href="{% url 'bhajan:list' %}" class="px-5 py-2.5 bg-purple-50 text-purple-600 hover:bg-purple-100 rounded-full text-sm font-medium transition-colors">Bhajans</a>
+                <a href="{% url 'blog:list' %}" class="px-5 py-2.5 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-full text-sm font-medium transition-colors">Blog</a>
+                <a href="{% url 'books:list' %}" class="px-5 py-2.5 bg-green-50 text-green-600 hover:bg-green-100 rounded-full text-sm font-medium transition-colors">Books</a>
+            </div>
+        </div>
+        {% endif %}
+
+        {% else %}
+        <!-- No Query State -->
+        <div class="text-center py-16">
+            <div class="w-24 h-24 mx-auto mb-6 bg-saffron-50 rounded-full flex items-center justify-center">
+                <svg class="w-12 h-12 text-saffron-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <h3 class="font-heading text-2xl text-gray-700 font-bold mb-3">Search Our Website</h3>
+            <p class="text-gray-500 max-w-md mx-auto">
+                Use the search bar above to find teachings, events, bhajans, blog posts, temples, books, and meditation guides.
+            </p>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}
